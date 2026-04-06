@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 220 25% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 10%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 93%;
+    --secondary-foreground: 220 25% 20%;
+
+    --muted: 220 14% 93%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 263 70% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 221 83% 53%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* Custom design tokens */
+    --navy: 220 40% 8%;
+    --navy-light: 220 35% 14%;
+    --blue-brand: 221 83% 53%;
+    --violet-brand: 263 70% 58%;
+    --emerald-brand: 160 70% 40%;
+    --amber-brand: 38 92% 50%;
+  }
+
+  .dark {
+    --background: 222 28% 8%;
+    --foreground: 213 31% 91%;
+    --card: 222 28% 11%;
+    --card-foreground: 213 31% 91%;
+    --popover: 222 28% 10%;
+    --popover-foreground: 213 31% 91%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 32% 18%;
+    --secondary-foreground: 213 31% 91%;
+    --muted: 217 32% 18%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 263 60% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 28% 18%;
+    --input: 217 28% 18%;
+    --ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent;
+  }
+
+  .gradient-bg {
+    @apply bg-gradient-to-br from-blue-600 to-violet-600;
+  }
+
+  .glass-card {
+    @apply bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border border-white/60 dark:border-gray-700/60 shadow-sm;
+  }
+
+  .sidebar-nav {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200;
+  }
+
+  .sidebar-nav:hover {
+    @apply bg-white/10 text-white;
+  }
+
+  .sidebar-nav.active {
+    @apply bg-blue-500/20 text-blue-300 border border-blue-500/30;
+  }
+
+  /* Dark mode card overrides */
+  .dark .bg-white {
+    background-color: rgb(17 24 39);
+  }
+
+  .dark .border-gray-100 {
+    border-color: rgb(31 41 55);
+  }
+
+  .dark .bg-gray-50 {
+    background-color: rgb(17 24 39 / 0.6);
+  }
+
+  .dark .text-gray-900 {
+    color: rgb(243 244 246);
+  }
+
+  .dark .text-gray-800 {
+    color: rgb(229 231 235);
+  }
+
+  .dark .text-gray-700 {
+    color: rgb(209 213 219);
+  }
+
+  .dark .text-gray-600 {
+    color: rgb(156 163 175);
+  }
+
+  .dark .text-gray-500 {
+    color: rgb(107 114 128);
+  }
+
+  .dark .border-gray-200 {
+    border-color: rgb(55 65 81);
+  }
+
+  .dark .hover\:bg-gray-50:hover {
+    background-color: rgb(31 41 55);
+  }
+
+  .dark .hover\:bg-gray-100:hover {
+    background-color: rgb(31 41 55);
+  }
+
+  .dark input,
+  .dark select,
+  .dark textarea {
+    background-color: rgb(31 41 55);
+    color: rgb(229 231 235);
+    border-color: rgb(55 65 81);
+  }
+
+  .dark input::placeholder,
+  .dark textarea::placeholder {
+    color: rgb(107 114 128);
+  }
+
+  /* Table dark mode */
+  .dark table thead tr {
+    background-color: rgb(17 24 39) !important;
+  }
+
+  .dark table tbody tr:hover {
+    background-color: rgb(31 41 55) !important;
+  }
+
+  .dark .divide-gray-50 > * + * {
+    border-color: rgb(31 41 55);
+  }
+
+  .dark .divide-y > * + * {
+    border-color: rgb(31 41 55);
+  }
+
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
